@@ -1,35 +1,50 @@
 import pygame
 
+from Player import Player
 from Settings import SCREEN_HEIGHT, SCREEN_WIDTH, TILE_SIZE
+from Tile import Tile
 
 
 class Game:
-    def __init__(self):
-        self.player_x = 0
-        self.player_y = 5
-        self.player_yspeed = 0
+    def __init__(self, screen: pygame.surface.Surface):
+        self.player = Player()
+        self.screen = screen
+
+        self.tiles = [Tile(x, 0) for x in range(15)]
 
     def get_coordinate_on_screen(self, x, y):
         return [x * TILE_SIZE, SCREEN_HEIGHT - TILE_SIZE * (y + 1)]
 
-    def draw(self, screen):
-        player_coordinate = self.get_coordinate_on_screen(self.player_x, self.player_y)
-        pygame.draw.rect(
-            screen,
-            "black",
-            (player_coordinate[0], player_coordinate[1], TILE_SIZE, TILE_SIZE),
-        )
+    def get_coordinate_from_screen(self, screen_coord):
+        return [
+            screen_coord[0] / TILE_SIZE,
+            -(screen_coord[1] - SCREEN_HEIGHT) / TILE_SIZE - 1,
+        ]
 
-        ground_coordinate = self.get_coordinate_on_screen(0, 0)
-        pygame.draw.rect(
-            screen,
-            "red",
-            (ground_coordinate[0], ground_coordinate[1], SCREEN_WIDTH, TILE_SIZE),
-        )
+    def draw(self):
+        self.player.draw(self)
+
+        for tile in self.tiles:
+            tile.draw(self)
 
     def handle_physics(self):
-        self.player_y += self.player_yspeed
-        self.player_yspeed -= 0.01
+        self.player.handle_physics()
 
-        if self.player_y <= 1:
-            self.player_y = 1
+        player_pos = self.get_coordinate_on_screen(self.player.x, self.player.y)
+
+        # Check all of the tiles for a collision
+        for tile in self.tiles:
+            tile_pos = self.get_coordinate_on_screen(tile.x, tile.y)
+            if (
+                player_pos[0] > tile_pos[0] - TILE_SIZE
+                and player_pos[0] < tile_pos[0] + TILE_SIZE
+                and player_pos[1] > tile_pos[1] - TILE_SIZE
+                and player_pos[1] < tile_pos[1] + TILE_SIZE
+            ):
+                # move the player out
+                self.player.y -= self.player.yspeed
+                self.player.yspeed = 0
+                player_pos = self.get_coordinate_on_screen(self.player.x, self.player.y)
+        new_playerpos = self.get_coordinate_from_screen(player_pos)
+        self.player.x = new_playerpos[0]
+        self.player.y = new_playerpos[1]

@@ -10,7 +10,7 @@ screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 clock = pygame.time.Clock()
 running = True
 
-game = Game()
+game = Game(screen)
 
 while running:
     # poll for events
@@ -23,7 +23,7 @@ while running:
     screen.fill("purple")
 
     # RENDER YOUR GAME HERE
-    game.draw(screen)
+    game.draw()
     game.handle_physics()
 
     # flip() the display to put your work on screen
