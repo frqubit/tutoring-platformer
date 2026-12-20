@@ -1,9 +1,9 @@
-import time
 from typing import TYPE_CHECKING
 
 import pygame
 
-from Settings import TILE_SIZE
+from Physics import get_gravitychange_given_dt
+from Settings import PLAYER_JUMPFORCE, TILE_SIZE
 
 if TYPE_CHECKING:
     from Game import Game
@@ -25,12 +25,11 @@ class Player:
         )
 
     def handle_physics(self, game: "Game", dt):
-        self.yspeed -= 0.01
+        self.yspeed -= get_gravitychange_given_dt(dt)
         self.y += self.yspeed
 
         # check for gravity first
         if game.check_player_collision():
-            print(f"yspeed change made me in the block [{time.process_time()}]")
             self.yspeed = 0
 
         keys = pygame.key.get_pressed()
@@ -46,4 +45,4 @@ class Player:
             self.xspeed = 0
 
     def jump(self):
-        self.yspeed = 0.2
+        self.yspeed = PLAYER_JUMPFORCE / 200

@@ -9,7 +9,7 @@ pygame.init()
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 clock = pygame.time.Clock()
 running = True
-dt = 0
+dt = 0.00001
 
 game = Game(screen)
 
