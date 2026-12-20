@@ -22,6 +22,15 @@ class Player:
             (screen_coords[0], screen_coords[1], TILE_SIZE, TILE_SIZE),
         )
 
-    def handle_physics(self):
+    def handle_physics(self, dt):
         self.y += self.yspeed
         self.yspeed -= 0.01
+
+        keys = pygame.key.get_pressed()
+        if keys[pygame.K_a]:
+            self.x -= 5 * dt
+        if keys[pygame.K_d]:
+            self.x += 5 * dt
+
+    def jump(self):
+        self.yspeed = 0.2

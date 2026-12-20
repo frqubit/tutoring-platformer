@@ -1,7 +1,7 @@
 import pygame
 
 from Player import Player
-from Settings import SCREEN_HEIGHT, SCREEN_WIDTH, TILE_SIZE
+from Settings import SCREEN_HEIGHT, TILE_SIZE
 from Tile import Tile
 
 
@@ -27,8 +27,8 @@ class Game:
         for tile in self.tiles:
             tile.draw(self)
 
-    def handle_physics(self):
-        self.player.handle_physics()
+    def handle_physics(self, dt):
+        self.player.handle_physics(dt)
 
         player_pos = self.get_coordinate_on_screen(self.player.x, self.player.y)
 
@@ -48,3 +48,7 @@ class Game:
         new_playerpos = self.get_coordinate_from_screen(player_pos)
         self.player.x = new_playerpos[0]
         self.player.y = new_playerpos[1]
+
+    def handle_event(self, event: pygame.event.Event):
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+            self.player.jump()
