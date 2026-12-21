@@ -34,12 +34,12 @@ class Player:
 
         keys = pygame.key.get_pressed()
         if keys[pygame.K_a]:
-            self.xspeed = -5 * dt
+            self.xspeed = -8 * dt
         if keys[pygame.K_d]:
-            self.xspeed = 5 * dt
+            self.xspeed = 8 * dt
         if not keys[pygame.K_a] and not keys[pygame.K_d]:
             self.xspeed = 0
-        self.x += self.xspeed
+        self.x = max(0, self.x + self.xspeed)
 
         if game.check_player_collision():
             self.xspeed = 0

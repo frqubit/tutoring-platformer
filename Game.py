@@ -1,10 +1,14 @@
-import math
-
 import pygame
 
 from Physics import move_rect_out_of_rect
 from Player import Player
-from Settings import SCREEN_HEIGHT, TILE_SIZE
+from Settings import (
+    CAMERA_NOMOVE_RANGEX,
+    CAMERA_NOMOVE_RANGEY,
+    SCREEN_HEIGHT,
+    SCREEN_WIDTH,
+    TILE_SIZE,
+)
 from Tile import Tile
 
 game_screen = None
@@ -17,11 +21,17 @@ class Game:
         self.player = Player()
         self.screen = screen
 
+        # bottom left of camera
+        self.camera_x = 0
+        self.camera_y = 0
+
         game_screen = self.screen
 
         self.prev_playerpos = None
 
         self.tiles = []
+        self.map_width = 0
+        self.map_height = 0
 
         with open("level/level1.txt", "r") as f:
             leveldata = f.read().split("\n")[::-1]
@@ -31,17 +41,22 @@ class Game:
                 for letter in line:
                     if letter == "#":
                         self.tiles.append(Tile(x, y))
+                        self.map_width = max(self.map_width, x + 1)
+                        self.map_height = max(self.map_height, y + 1)
                     x += 1
                 y += 1
                 x = 0
 
     def get_coordinate_on_screen(self, x, y):
-        return [x * TILE_SIZE, SCREEN_HEIGHT - TILE_SIZE * (y + 1)]
+        return [
+            (x - self.camera_x) * TILE_SIZE,
+            SCREEN_HEIGHT - TILE_SIZE * (y - self.camera_y),
+        ]
 
     def get_coordinate_from_screen(self, screen_coord):
         return [
-            screen_coord[0] / TILE_SIZE,
-            -(screen_coord[1] - SCREEN_HEIGHT) / TILE_SIZE - 1,
+            (screen_coord[0] / TILE_SIZE) + self.camera_x,
+            -(screen_coord[1] - SCREEN_HEIGHT) / TILE_SIZE + self.camera_y,
         ]
 
     def draw(self):
@@ -50,8 +65,42 @@ class Game:
         for tile in self.tiles:
             tile.draw(self)
 
+    def move_camera(self):
+        player_pos = self.get_coordinate_on_screen(self.player.x, self.player.y)
+
+        if player_pos[0] > (SCREEN_WIDTH / 2 + CAMERA_NOMOVE_RANGEX):
+            self.camera_x += (
+                player_pos[0] - (SCREEN_WIDTH / 2 + CAMERA_NOMOVE_RANGEX)
+            ) / TILE_SIZE
+
+        if player_pos[0] < (SCREEN_WIDTH / 2 - CAMERA_NOMOVE_RANGEX):
+            self.camera_x += (
+                player_pos[0] - (SCREEN_WIDTH / 2 - CAMERA_NOMOVE_RANGEX)
+            ) / TILE_SIZE
+
+        if player_pos[1] > (SCREEN_HEIGHT / 2 + CAMERA_NOMOVE_RANGEY):
+            self.camera_y -= (
+                player_pos[1] - (SCREEN_HEIGHT / 2 + CAMERA_NOMOVE_RANGEY)
+            ) / TILE_SIZE
+
+        if player_pos[1] < (SCREEN_HEIGHT / 2 - CAMERA_NOMOVE_RANGEY):
+            self.camera_y -= (
+                player_pos[1] - (SCREEN_HEIGHT / 2 - CAMERA_NOMOVE_RANGEY)
+            ) / TILE_SIZE
+
+        self.camera_x = max(
+            0,
+            min(self.camera_x, (self.map_width * TILE_SIZE - SCREEN_WIDTH) / TILE_SIZE),
+        )
+
+        self.camera_y = max(
+            0,
+            min(self.camera_y, self.map_height),
+        )
+
     def handle_physics(self, dt):
         self.player.handle_physics(self, dt)
+        self.move_camera()
 
         self.prev_playerpos = (self.player.x, self.player.y)
 
@@ -90,7 +139,9 @@ class Game:
                 player_pos = (new_playerrect[0], new_playerrect[1])
 
         new_playerpos = self.get_coordinate_from_screen(player_pos)
-        self.player.x = new_playerpos[0]
+
+        # restrict player x to inside map bounds
+        self.player.x = max(0, min(new_playerpos[0], self.map_width - 1))
         self.player.y = new_playerpos[1]
 
         self.prev_playerpos = new_playerpos
