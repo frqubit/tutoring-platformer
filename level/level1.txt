@@ -6,7 +6,7 @@
 
                    B
                    B
-      BBBBBB      BBBBBB
-
-
+     BBBBBBB      BBBBB
+ @      p           p
+        p           p
 GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG

@@ -1,0 +1,19 @@
+{
+  "stone": {
+    "lettercode": "S"
+  },
+  "grass": {
+    "lettercode": "G"
+  },
+  "block": {
+    "lettercode": "B"
+  },
+  "pillar": {
+    "lettercode": "p",
+    "collide": false
+  },
+  "playerspawn": {
+    "lettercode": "@",
+    "collide": false
+  }
+}

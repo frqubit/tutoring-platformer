@@ -16,6 +16,13 @@ class Player:
         self.yspeed = 0
         self.xspeed = 0
 
+        self.xspawn = 0
+        self.yspawn = 5
+
+    def respawn(self):
+        self.x = self.xspawn
+        self.y = self.yspawn
+
     def draw(self, game: "Game"):
         screen_coords = game.get_coordinate_on_screen(self.x, self.y)
         pygame.draw.rect(

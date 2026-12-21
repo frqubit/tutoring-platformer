@@ -33,6 +33,8 @@ class Game:
         self.map_width = 0
         self.map_height = 0
 
+        has_set_spawn = False
+
         with open("level/level1.txt", "r") as f:
             leveldata = f.read().split("\n")[::-1]
             x = 0
@@ -43,9 +45,15 @@ class Game:
                         self.tiles.append(Tile(x, y, letter))
                         self.map_width = max(self.map_width, x + 1)
                         self.map_height = max(self.map_height, y + 1)
+                    if letter == "@":
+                        has_set_spawn = True
+                        self.player.xspawn = x
+                        self.player.yspawn = y
                     x += 1
                 y += 1
                 x = 0
+
+        self.player.respawn()
 
     def get_coordinate_on_screen(self, x, y):
         return [
@@ -60,10 +68,10 @@ class Game:
         ]
 
     def draw(self):
-        self.player.draw(self)
-
         for tile in self.tiles:
             tile.draw(self)
+
+        self.player.draw(self)
 
     def move_camera(self):
         player_pos = self.get_coordinate_on_screen(self.player.x, self.player.y)
@@ -122,6 +130,10 @@ class Game:
 
         # Check all of the tiles for a collision
         for tile in self.tiles:
+            # skip collide false tiles
+            if "collide" in tile.tiletype and not tile.tiletype["collide"]:
+                continue
+
             tile_pos = self.get_coordinate_on_screen(tile.x, tile.y)
             if (
                 player_pos[0] > tile_pos[0] - TILE_SIZE
