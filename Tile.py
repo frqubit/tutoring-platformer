@@ -1,8 +1,6 @@
 from typing import TYPE_CHECKING
 
-import pygame
-
-from Settings import COLORS, TILE_SIZE, load_tiletypes
+from Settings import load_tiletypes
 
 if TYPE_CHECKING:
     from Game import Game
@@ -24,12 +22,7 @@ class Tile:
         return (self.x, self.y, 1, 1)
 
     def draw(self, game: "Game"):
-        screen_coords = game.get_coordinate_on_screen(self.x, self.y)
-        pygame.draw.rect(
-            game.screen,
-            self.tiletype["color"],
-            (screen_coords[0], screen_coords[1], TILE_SIZE, TILE_SIZE),
-        )
+        game.display.rect(self.tiletype["color"], self.get_hitbox())
 
     def tick(self, dt):
         pass

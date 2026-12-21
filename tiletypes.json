@@ -5,7 +5,8 @@
   },
   "grass": {
     "lettercode": "G",
-    "color": "#39A83F"
+    "tileclass": "ImageTile",
+    "image": "images/grass.png"
   },
   "block": {
     "lettercode": "B",

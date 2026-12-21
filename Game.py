@@ -1,5 +1,6 @@
 import pygame
 
+from Display import GameDisplay
 from Physics import move_rect_out_of_rect
 from Player import Player
 from Settings import (
@@ -13,10 +14,11 @@ from Settings import (
 from Tile import Tile
 from tiles.CoinTile import CoinTile
 from tiles.DangerTile import DangerTile
+from tiles.ImageTile import ImageTile
 
 game_screen = None
 
-TILE_REGISTRY = [DangerTile, CoinTile]
+TILE_REGISTRY = [DangerTile, CoinTile, ImageTile]
 tiletypes = load_tiletypes()
 
 
@@ -26,6 +28,7 @@ class Game:
 
         self.player = Player()
         self.screen = screen
+        self.display = GameDisplay(self)
 
         # bottom left of camera
         self.camera_x = 0
