@@ -1,12 +1,12 @@
 
-                     ##
+                     SS
 
-              #####
-                       ####
+              BBBBB
+                       BBBB
 
-                   #
-                   #
-      ######      ######
+                   B
+                   B
+      BBBBBB      BBBBBB
 
 
-########################################
+GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG

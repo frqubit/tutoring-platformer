@@ -39,8 +39,8 @@ class Game:
             y = 0
             for line in leveldata:
                 for letter in line:
-                    if letter == "#":
-                        self.tiles.append(Tile(x, y))
+                    if letter != " ":
+                        self.tiles.append(Tile(x, y, letter))
                         self.map_width = max(self.map_width, x + 1)
                         self.map_height = max(self.map_height, y + 1)
                     x += 1

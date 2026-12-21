@@ -2,7 +2,7 @@
 import pygame
 
 from Game import Game
-from Settings import SCREEN_HEIGHT, SCREEN_WIDTH, TILE_SIZE
+from Settings import COLORS, SCREEN_HEIGHT, SCREEN_WIDTH, TILE_SIZE
 
 # pygame setup
 pygame.init()
@@ -23,7 +23,7 @@ while running:
             game.handle_event(event)
 
     # fill the screen with a color to wipe away anything from last frame
-    screen.fill("purple")
+    screen.fill(COLORS["sky"])
 
     # RENDER YOUR GAME HERE
     game.draw()
