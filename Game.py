@@ -112,6 +112,14 @@ class Game:
 
         self.prev_playerpos = (self.player.x, self.player.y)
 
+    # returns true if the player died and respawned
+    def damage_player(self, damage_amount) -> bool:
+        if damage_amount.lower() == "infinity":
+            self.player.respawn()
+            return True
+
+        return False
+
     def check_player_collision(self):
         if self.prev_playerpos is None:
             # no previous point to compare to
@@ -141,6 +149,11 @@ class Game:
                 and player_pos[1] > tile_pos[1] - TILE_SIZE
                 and player_pos[1] < tile_pos[1] + TILE_SIZE
             ):
+                if "damage" in tile.tiletype:
+                    if self.damage_player(tile.tiletype["damage"]):
+                        # the player is dead and back at the respawn point
+                        return
+
                 any_collides = True
                 # move the player out
                 new_playerrect = move_rect_out_of_rect(

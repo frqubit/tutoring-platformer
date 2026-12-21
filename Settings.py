@@ -18,6 +18,7 @@ COLORS = {
     "block": "#714232",
     "pillar": "#be9a8e",
     "error": "#FD1CD8",
+    "danger": "#FF0000",
 }
 
 

@@ -15,5 +15,9 @@
   "playerspawn": {
     "lettercode": "@",
     "collide": false
+  },
+  "danger": {
+    "lettercode": "X",
+    "damage": "infinity"
   }
 }
