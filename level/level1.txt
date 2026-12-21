@@ -9,5 +9,5 @@
         c          B          c                   ccc
      BBBBBBB      BBBBB      c c         *
  @      p           p                            BBBBB
-        p           p                           BBBBBBB
+        p f         p  f           f        f   BBBBBBB
 GGGGGGGGGGGGGGGGGGGGGGGGGGGGXXXXXGGGGGGGGGGGGGGGGGGGGGG

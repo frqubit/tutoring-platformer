@@ -32,5 +32,11 @@
     "lettercode": "c",
     "collide": false,
     "tileclass": "CoinTile"
+  },
+  "flower": {
+    "lettercode": "f",
+    "collide": false,
+    "tileclass": "ImageTile",
+    "image": "images/flower.png"
   }
 }

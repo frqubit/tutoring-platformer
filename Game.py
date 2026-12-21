@@ -171,6 +171,7 @@ class Game:
             return False
 
         any_collides = False
+        damaging_tiles = []
 
         # Check all of the tiles for a collision
         for tile in self.tiles:
@@ -182,19 +183,48 @@ class Game:
                 and player_pos[1] > tile_pos[1] - TILE_SIZE
                 and player_pos[1] < tile_pos[1] + tile_hitbox[3] * TILE_SIZE
             ):
+                if "damage" in tile.tiletype:
+                    # Handle this later
+                    damaging_tiles.append(tile)
+                    continue
+
                 tile.on_touch(self)
 
                 # skip collide false tiles
                 if "collide" in tile.tiletype and not tile.tiletype["collide"]:
                     continue
 
-                if "damage" in tile.tiletype:
-                    if self.damage_player(tile.tiletype["damage"]):
-                        # the player is dead and back at the respawn point
-                        return
-
                 any_collides = True
                 # move the player out
+                new_playerrect = move_rect_out_of_rect(
+                    (prev_player_pos[0], prev_player_pos[1], TILE_SIZE, TILE_SIZE),
+                    (player_pos[0], player_pos[1], TILE_SIZE, TILE_SIZE),
+                    (
+                        tile_pos[0],
+                        tile_pos[1],
+                        tile_hitbox[2] * TILE_SIZE,
+                        tile_hitbox[3] * TILE_SIZE,
+                    ),
+                )
+                player_pos = (new_playerrect[0], new_playerrect[1])
+
+        for tile in damaging_tiles:
+            any_collides = True
+            # Recheck for collision, may not be colliding anymore
+            tile_hitbox = tile.get_hitbox()
+            tile_pos = self.get_coordinate_on_screen(tile_hitbox[0], tile_hitbox[1])
+            if (
+                player_pos[0] > tile_pos[0] - TILE_SIZE
+                and player_pos[0] < tile_pos[0] + tile_hitbox[2] * TILE_SIZE
+                and player_pos[1] > tile_pos[1] - TILE_SIZE
+                and player_pos[1] < tile_pos[1] + tile_hitbox[3] * TILE_SIZE
+            ):
+                tile.on_touch(self)
+
+                if self.damage_player(tile.tiletype["damage"]):
+                    # the player is dead and back at the respawn point
+                    return True
+
                 new_playerrect = move_rect_out_of_rect(
                     (prev_player_pos[0], prev_player_pos[1], TILE_SIZE, TILE_SIZE),
                     (player_pos[0], player_pos[1], TILE_SIZE, TILE_SIZE),

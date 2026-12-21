@@ -40,10 +40,14 @@ def load_tiletypes():
                 raise ValueError(
                     f"tiletypes.json: tile type '{k}' is missing a lettercode!"
                 )
+            if v["lettercode"] in output:
+                raise ValueError(
+                    f"tiletypes.json: tile type '{k}' is trying to use letter code '{v['lettercode']}', but that letter code is already being used by '{output[v['lettercode']]['name']}'!"
+                )
             if "color" not in v:
                 if "tileclass" not in v:
                     print(
-                        f"warning: 'color' is not set for standard tiletype '{k}'. make sure to add a color to your tiletype!"
+                        f"tiletypes.json warning: 'color' is not set for standard tiletype '{k}'. make sure to add a color to your tiletype!"
                     )
                 v["color"] = COLORS["error"]
             output[v["lettercode"]] = {**v, "name": k}
