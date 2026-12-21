@@ -20,6 +20,6 @@ class Tile:
         screen_coords = game.get_coordinate_on_screen(self.x, self.y)
         pygame.draw.rect(
             game.screen,
-            COLORS.get(self.tiletype["name"], COLORS["error"]),
+            self.tiletype["color"],
             (screen_coords[0], screen_coords[1], TILE_SIZE, TILE_SIZE),
         )

@@ -1,23 +1,29 @@
 {
   "stone": {
-    "lettercode": "S"
+    "lettercode": "S",
+    "color": "#6E6D85"
   },
   "grass": {
-    "lettercode": "G"
+    "lettercode": "G",
+    "color": "#39A83F"
   },
   "block": {
-    "lettercode": "B"
+    "lettercode": "B",
+    "color": "#714232"
   },
   "pillar": {
     "lettercode": "p",
+    "color": "#be9a83",
     "collide": false
   },
   "playerspawn": {
     "lettercode": "@",
+    "color": "#ffff00",
     "collide": false
   },
   "danger": {
     "lettercode": "X",
+    "color": "#ff0000",
     "damage": "infinity"
   }
 }

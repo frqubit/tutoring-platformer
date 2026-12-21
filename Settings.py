@@ -11,15 +11,7 @@ PLAYER_JUMPFORCE = 52
 CAMERA_NOMOVE_RANGEX = 25
 CAMERA_NOMOVE_RANGEY = SCREEN_HEIGHT / 2 - TILE_SIZE * 4.7
 
-COLORS = {
-    "sky": "#A0AFF9",
-    "stone": "#6E6D85",
-    "grass": "#39A83F",
-    "block": "#714232",
-    "pillar": "#be9a8e",
-    "error": "#FD1CD8",
-    "danger": "#FF0000",
-}
+COLORS = {"sky": "#A0AFF9", "error": "#FD1CD8"}
 
 
 def load_tiletypes():
@@ -27,6 +19,7 @@ def load_tiletypes():
         "error": {
             "lettercode": "!!",  # technically impossible since it's two letters but that's the point
             "name": "error",
+            "color": COLORS["error"],
             "collide": False,
         }
     }
@@ -38,6 +31,8 @@ def load_tiletypes():
                 raise ValueError(
                     f"tiletypes.json: tile type '{k}' is missing a lettercode!"
                 )
+            if "color" not in v:
+                raise ValueError(f"tiletypes.json: tile type '{k}' is missing a color!")
             output[v["lettercode"]] = {**v, "name": k}
 
     return output
