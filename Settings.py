@@ -14,7 +14,15 @@ CAMERA_NOMOVE_RANGEY = SCREEN_HEIGHT / 2 - TILE_SIZE * 4.7
 COLORS = {"sky": "#A0AFF9", "error": "#FD1CD8"}
 
 
+tiletypes_output = None
+
+
 def load_tiletypes():
+    global tiletypes_output
+
+    if tiletypes_output is not None:
+        return tiletypes_output
+
     output = {
         "error": {
             "lettercode": "!!",  # technically impossible since it's two letters but that's the point
@@ -32,7 +40,12 @@ def load_tiletypes():
                     f"tiletypes.json: tile type '{k}' is missing a lettercode!"
                 )
             if "color" not in v:
-                raise ValueError(f"tiletypes.json: tile type '{k}' is missing a color!")
+                if "tileclass" not in v:
+                    print(
+                        f"warning: 'color' is not set for standard tiletype '{k}'. make sure to add a color to your tiletype!"
+                    )
+                v["color"] = COLORS["error"]
             output[v["lettercode"]] = {**v, "name": k}
 
-    return output
+    tiletypes_output = output
+    return tiletypes_output

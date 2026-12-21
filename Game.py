@@ -8,10 +8,16 @@ from Settings import (
     SCREEN_HEIGHT,
     SCREEN_WIDTH,
     TILE_SIZE,
+    load_tiletypes,
 )
 from Tile import Tile
+from tiles.CoinTile import CoinTile
+from tiles.DangerTile import DangerTile
 
 game_screen = None
+
+TILE_REGISTRY = [DangerTile, CoinTile]
+tiletypes = load_tiletypes()
 
 
 class Game:
@@ -42,7 +48,20 @@ class Game:
             for line in leveldata:
                 for letter in line:
                     if letter != " ":
-                        self.tiles.append(Tile(x, y, letter))
+                        tileclass = Tile
+
+                        tiletype = tiletypes.get(letter, None)
+                        if tiletype is not None and "tileclass" in tiletype:
+                            for tileclass_ in TILE_REGISTRY:
+                                if tileclass_.__name__ == tiletype["tileclass"]:
+                                    tileclass = tileclass_
+                                    break
+                            else:
+                                raise ValueError(
+                                    f"Tile requires subclass '{tiletype['tileclass']}' but it is not registered"
+                                )
+
+                        self.tiles.append(tileclass(x, y, letter))
                         self.map_width = max(self.map_width, x + 1)
                         self.map_height = max(self.map_height, y + 1)
                     if letter == "@":
@@ -67,9 +86,11 @@ class Game:
             -(screen_coord[1] - SCREEN_HEIGHT) / TILE_SIZE + self.camera_y,
         ]
 
-    def draw(self):
+    def draw(self, dt):
         for tile in self.tiles:
-            tile.draw(self)
+            tile.tick(dt)
+            if tile.tiletype["color"] != "invisible":
+                tile.draw(self)
 
         self.player.draw(self)
 
@@ -142,14 +163,16 @@ class Game:
             if "collide" in tile.tiletype and not tile.tiletype["collide"]:
                 continue
 
-            tile_pos = self.get_coordinate_on_screen(tile.x, tile.y)
+            tile_hitbox = tile.get_hitbox()
+            tile_pos = self.get_coordinate_on_screen(tile_hitbox[0], tile_hitbox[1])
             if (
                 player_pos[0] > tile_pos[0] - TILE_SIZE
-                and player_pos[0] < tile_pos[0] + TILE_SIZE
+                and player_pos[0] < tile_pos[0] + tile_hitbox[2] * TILE_SIZE
                 and player_pos[1] > tile_pos[1] - TILE_SIZE
-                and player_pos[1] < tile_pos[1] + TILE_SIZE
+                and player_pos[1] < tile_pos[1] + tile_hitbox[3] * TILE_SIZE
             ):
                 if "damage" in tile.tiletype:
+                    print(f"damaged: {tile_hitbox}")
                     if self.damage_player(tile.tiletype["damage"]):
                         # the player is dead and back at the respawn point
                         return
@@ -159,7 +182,12 @@ class Game:
                 new_playerrect = move_rect_out_of_rect(
                     (prev_player_pos[0], prev_player_pos[1], TILE_SIZE, TILE_SIZE),
                     (player_pos[0], player_pos[1], TILE_SIZE, TILE_SIZE),
-                    (tile_pos[0], tile_pos[1], TILE_SIZE, TILE_SIZE),
+                    (
+                        tile_pos[0],
+                        tile_pos[1],
+                        tile_hitbox[2] * TILE_SIZE,
+                        tile_hitbox[3] * TILE_SIZE,
+                    ),
                 )
                 player_pos = (new_playerrect[0], new_playerrect[1])
 

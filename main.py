@@ -26,7 +26,7 @@ while running:
     screen.fill(COLORS["sky"])
 
     # RENDER YOUR GAME HERE
-    game.draw()
+    game.draw(dt)
     game.handle_physics(dt)
 
     # flip() the display to put your work on screen

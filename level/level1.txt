@@ -4,9 +4,9 @@
               BBBBB
                        BBBB
 
-                   B
-                   B
-     BBBBBBB      BBBBB
- @      p           p
-        p           p
-GGGGGGGGGGGGGGGGGGGGGGGGGGGGGXXXXXGGGGGGG
+                   B                              ccc
+                   B                              ccc
+     BBBBBBB      BBBBB               *
+ @      p           p                            BBBBB
+        p           p                           BBBBBBB
+GGGGGGGGGGGGGGGGGGGGGGGGGGGGGXXXXXGGGGGGGGGGGGGGGGGGGGG

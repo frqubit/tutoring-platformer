@@ -16,6 +16,9 @@ class Tile:
         self.y = y
         self.tiletype = TILE_TYPES.get(tiletype, TILE_TYPES["error"])
 
+    def get_hitbox(self) -> tuple[float, float, float, float]:
+        return (self.x, self.y, 1, 1)
+
     def draw(self, game: "Game"):
         screen_coords = game.get_coordinate_on_screen(self.x, self.y)
         pygame.draw.rect(
@@ -23,3 +26,6 @@ class Tile:
             self.tiletype["color"],
             (screen_coords[0], screen_coords[1], TILE_SIZE, TILE_SIZE),
         )
+
+    def tick(self, dt):
+        pass

@@ -18,12 +18,18 @@
   },
   "playerspawn": {
     "lettercode": "@",
-    "color": "#ffff00",
+    "color": "invisible",
     "collide": false
   },
   "danger": {
     "lettercode": "X",
     "color": "#ff0000",
-    "damage": "infinity"
+    "damage": "infinity",
+    "tileclass": "DangerTile"
+  },
+  "coin": {
+    "lettercode": "c",
+    "collide": false,
+    "tileclass": "CoinTile"
   }
 }
