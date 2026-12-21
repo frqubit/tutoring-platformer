@@ -18,6 +18,9 @@ class CoinTile(Tile):
     def tick(self, dt):
         self.time_alive += dt
 
+    def on_touch(self, game):
+        self.destroy()
+
     def get_color(self):
         if self.time_alive % 1 < 0.75:
             return BASE_COLOR

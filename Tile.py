@@ -15,6 +15,10 @@ class Tile:
         self.x = x
         self.y = y
         self.tiletype = TILE_TYPES.get(tiletype, TILE_TYPES["error"])
+        self.destroymark = False
+
+    def destroy(self):
+        self.destroymark = True
 
     def get_hitbox(self) -> tuple[float, float, float, float]:
         return (self.x, self.y, 1, 1)
@@ -28,4 +32,7 @@ class Tile:
         )
 
     def tick(self, dt):
+        pass
+
+    def on_touch(self, game: "Game"):
         pass

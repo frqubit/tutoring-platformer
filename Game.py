@@ -87,7 +87,10 @@ class Game:
         ]
 
     def draw(self, dt):
-        for tile in self.tiles:
+        for i, tile in enumerate(self.tiles[::-1]):
+            if tile.destroymark:
+                del self.tiles[-(i + 1)]
+                continue
             tile.tick(dt)
             if tile.tiletype["color"] != "invisible":
                 tile.draw(self)
@@ -159,10 +162,6 @@ class Game:
 
         # Check all of the tiles for a collision
         for tile in self.tiles:
-            # skip collide false tiles
-            if "collide" in tile.tiletype and not tile.tiletype["collide"]:
-                continue
-
             tile_hitbox = tile.get_hitbox()
             tile_pos = self.get_coordinate_on_screen(tile_hitbox[0], tile_hitbox[1])
             if (
@@ -171,6 +170,12 @@ class Game:
                 and player_pos[1] > tile_pos[1] - TILE_SIZE
                 and player_pos[1] < tile_pos[1] + tile_hitbox[3] * TILE_SIZE
             ):
+                tile.on_touch(self)
+
+                # skip collide false tiles
+                if "collide" in tile.tiletype and not tile.tiletype["collide"]:
+                    continue
+
                 if "damage" in tile.tiletype:
                     print(f"damaged: {tile_hitbox}")
                     if self.damage_player(tile.tiletype["damage"]):

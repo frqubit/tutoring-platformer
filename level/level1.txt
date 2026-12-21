@@ -1,12 +1,13 @@
+                     cc
 
                      SS
-
+                c
               BBBBB
                        BBBB
 
                    B                              ccc
-                   B                              ccc
-     BBBBBBB      BBBBB               *
+        c          B           c                  ccc
+     BBBBBBB      BBBBB       c c     *
  @      p           p                            BBBBB
         p           p                           BBBBBBB
 GGGGGGGGGGGGGGGGGGGGGGGGGGGGGXXXXXGGGGGGGGGGGGGGGGGGGGG
