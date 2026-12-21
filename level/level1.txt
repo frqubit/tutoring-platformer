@@ -6,8 +6,8 @@
                        BBBB
 
                    B                              ccc
-        c          B           c                  ccc
-     BBBBBBB      BBBBB       c c     *
+        c          B          c                   ccc
+     BBBBBBB      BBBBB      c c         *
  @      p           p                            BBBBB
         p           p                           BBBBBBB
-GGGGGGGGGGGGGGGGGGGGGGGGGGGGGXXXXXGGGGGGGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGGGGGGGGGGGGGGXXXXXGGGGGGGGGGGGGGGGGGGGGG

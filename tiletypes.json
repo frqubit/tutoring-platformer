@@ -24,7 +24,7 @@
   "danger": {
     "lettercode": "X",
     "color": "#ff0000",
-    "damage": "infinity",
+    "damage": 20,
     "tileclass": "DangerTile"
   },
   "coin": {

@@ -1,8 +1,7 @@
-# Example file showing a basic pygame "game loop"
 import pygame
 
 from Game import Game
-from Settings import COLORS, SCREEN_HEIGHT, SCREEN_WIDTH, TILE_SIZE
+from Settings import COLORS, SCREEN_HEIGHT, SCREEN_WIDTH
 
 # pygame setup
 pygame.init()
@@ -33,5 +32,6 @@ while running:
     pygame.display.flip()
 
     dt = clock.tick(60) / 1000  # deltatime, time since last frame
+    game.dt = dt
 
 pygame.quit()

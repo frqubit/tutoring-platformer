@@ -38,6 +38,7 @@ class Game:
         self.tiles = []
         self.map_width = 0
         self.map_height = 0
+        self.dt = 0.001
 
         has_set_spawn = False
 
@@ -65,6 +66,8 @@ class Game:
                         self.map_width = max(self.map_width, x + 1)
                         self.map_height = max(self.map_height, y + 1)
                     if letter == "@":
+                        if has_set_spawn:
+                            raise ValueError("Level has two spawn points")
                         has_set_spawn = True
                         self.player.xspawn = x
                         self.player.yspawn = y
@@ -87,10 +90,9 @@ class Game:
         ]
 
     def draw(self, dt):
-        for i, tile in enumerate(self.tiles[::-1]):
-            if tile.destroymark:
-                del self.tiles[-(i + 1)]
-                continue
+        self.tiles = [tile for tile in self.tiles if not tile.destroymark]
+
+        for tile in self.tiles:
             tile.tick(dt)
             if tile.tiletype["color"] != "invisible":
                 tile.draw(self)
@@ -137,8 +139,15 @@ class Game:
         self.prev_playerpos = (self.player.x, self.player.y)
 
     # returns true if the player died and respawned
-    def damage_player(self, damage_amount) -> bool:
-        if damage_amount.lower() == "infinity":
+    def damage_player(self, damage_amount: str | int) -> bool:
+        if isinstance(damage_amount, str) and damage_amount.lower() == "infinity":
+            self.player.respawn()
+            return True
+
+        if isinstance(damage_amount, int):
+            self.player.damage(damage_amount)
+
+        if self.player.health <= 0:
             self.player.respawn()
             return True
 
@@ -177,7 +186,6 @@ class Game:
                     continue
 
                 if "damage" in tile.tiletype:
-                    print(f"damaged: {tile_hitbox}")
                     if self.damage_player(tile.tiletype["damage"]):
                         # the player is dead and back at the respawn point
                         return

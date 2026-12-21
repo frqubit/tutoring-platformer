@@ -2,11 +2,15 @@ from typing import TYPE_CHECKING
 
 import pygame
 
+pygame.font.init()
+
 from Physics import get_gravitychange_given_dt
-from Settings import PLAYER_JUMPFORCE, TILE_SIZE
+from Settings import PLAYER_JUMPFORCE, PLAYER_MAXHEALTH, TILE_SIZE
 
 if TYPE_CHECKING:
     from Game import Game
+
+HEALTH_FONT = pygame.font.SysFont("Arial", 30)
 
 
 class Player:
@@ -19,17 +23,37 @@ class Player:
         self.xspawn = 0
         self.yspawn = 5
 
+        self.health = PLAYER_MAXHEALTH
+        self.time_since_damage = 5  # anything bigger than 1 doesn't do anything
+
     def respawn(self):
         self.x = self.xspawn
         self.y = self.yspawn
+        self.health = PLAYER_MAXHEALTH
+        self.time_since_damage = 5
 
     def draw(self, game: "Game"):
         screen_coords = game.get_coordinate_on_screen(self.x, self.y)
         pygame.draw.rect(
             game.screen,
-            "black",
+            (255 * (1 - min(self.time_since_damage, 0.5) * 2), 0, 0),
             (screen_coords[0], screen_coords[1], TILE_SIZE, TILE_SIZE),
         )
+
+        self.time_since_damage += game.dt
+
+        health_text = HEALTH_FONT.render(
+            f"{self.health}/{PLAYER_MAXHEALTH}", True, "red"
+        )
+        game.screen.blit(health_text, (15, 15))
+
+    def damage(self, amount: int):
+        if self.time_since_damage < 0.5:
+            # damage cooldown
+            return
+
+        self.health -= amount
+        self.time_since_damage = 0
 
     def handle_physics(self, game: "Game", dt):
         self.yspeed -= get_gravitychange_given_dt(dt)
