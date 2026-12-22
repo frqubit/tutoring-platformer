@@ -10,7 +10,7 @@
   },
   "block": {
     "lettercode": "B",
-    "color": "#714232"
+    "color": "#3333ff"
   },
   "pillar": {
     "lettercode": "p",
@@ -38,5 +38,9 @@
     "collide": false,
     "tileclass": "ImageTile",
     "image": "images/flower.png"
+  },
+  "cloud": {
+    "lettercode": "C",
+    "color": "#EEEEEE"
   }
 }

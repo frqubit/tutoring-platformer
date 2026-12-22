@@ -1,4 +1,3 @@
-from Settings import TILE_SIZE
 from Tile import Tile
 
 
