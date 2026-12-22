@@ -14,6 +14,7 @@ CAMERA_NOMOVE_RANGEY = SCREEN_HEIGHT / 2 - TILE_SIZE * 4.7
 
 COLORS = {"sky": "#A0AFF9", "error": "#FD1CD8"}
 
+DEBUG_SHOWHITBOXES = False
 
 tiletypes_output = None
 

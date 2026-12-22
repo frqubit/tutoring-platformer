@@ -7,6 +7,7 @@ from Settings import TILE_SIZE
 if TYPE_CHECKING:
     from Game import Game
 
+
 _image_cache = {}
 
 
@@ -21,14 +22,20 @@ class GameDisplay:
     def __init__(self, game: "Game"):
         self.game = game
 
-    def rect(self, color, xywh):
+    def rect(self, color, xywh, width=0):
         converted = self.game.get_coordinate_on_screen(xywh[0], xywh[1])
 
         pygame.draw.rect(
             self.game.screen,
             color,
             (converted[0], converted[1], xywh[2] * TILE_SIZE, xywh[3] * TILE_SIZE),
+            width=width,
         )
+
+    def circle(self, color, center, radius):
+        converted = self.game.get_coordinate_on_screen(*center)
+
+        pygame.draw.circle(self.game.screen, color, converted, radius * TILE_SIZE)
 
     def image(self, filepath, xywh):
         converted = self.game.get_coordinate_on_screen(xywh[0], xywh[1])

@@ -79,7 +79,7 @@ class FlashingTile(Tile):
         game.display.rect(color, self.get_hitbox())
 ```
 
-Then you'll need to add it to the `Game.py` file, in the `TILE_REGISTRY` list. If you don't do this, you'll get an error telling you to.
+Then you'll need to add it to the `tiles/TileRegistry.py` file, in the `TILE_REGISTRY` list. If you don't do this, you'll get an error telling you to.
 
 DO NOT COPY AND PASTE THE FOLLOWING CODE, edit the file to insert these two things instead.
 

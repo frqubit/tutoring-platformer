@@ -10,7 +10,7 @@
   },
   "block": {
     "lettercode": "B",
-    "color": "#3333ff"
+    "color": "#714232"
   },
   "pillar": {
     "lettercode": "p",
@@ -21,6 +21,10 @@
     "lettercode": "@",
     "color": "invisible",
     "collide": false
+  },
+  "wintile": {
+    "lettercode": "*",
+    "tileclass": "WinTile"
   },
   "danger": {
     "lettercode": "X",

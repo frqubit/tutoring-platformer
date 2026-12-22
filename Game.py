@@ -1,25 +1,17 @@
 import pygame
 
 from Display import GameDisplay
+from LevelParse import LevelParser
 from Physics import move_rect_out_of_rect
 from Player import Player
 from Settings import (
     CAMERA_NOMOVE_RANGEX,
     CAMERA_NOMOVE_RANGEY,
+    DEBUG_SHOWHITBOXES,
     SCREEN_HEIGHT,
     SCREEN_WIDTH,
     TILE_SIZE,
-    load_tiletypes,
 )
-from Tile import Tile
-from tiles.CoinTile import CoinTile
-from tiles.DangerTile import DangerTile
-from tiles.ImageTile import ImageTile
-
-game_screen = None
-
-TILE_REGISTRY = [DangerTile, CoinTile, ImageTile]
-tiletypes = load_tiletypes()
 
 
 class Game:
@@ -38,45 +30,11 @@ class Game:
 
         self.prev_playerpos = None
 
-        self.tiles = []
-        self.map_width = 0
-        self.map_height = 0
         self.dt = 0.001
 
-        has_set_spawn = False
-
-        with open("level/level1.txt", "r") as f:
-            leveldata = f.read().split("\n")[::-1]
-            x = 0
-            y = 0
-            for line in leveldata:
-                for letter in line:
-                    if letter != " ":
-                        tileclass = Tile
-
-                        tiletype = tiletypes.get(letter, None)
-                        if tiletype is not None and "tileclass" in tiletype:
-                            for tileclass_ in TILE_REGISTRY:
-                                if tileclass_.__name__ == tiletype["tileclass"]:
-                                    tileclass = tileclass_
-                                    break
-                            else:
-                                raise ValueError(
-                                    f"Tile requires subclass '{tiletype['tileclass']}' but it is not registered"
-                                )
-
-                        self.tiles.append(tileclass(x, y, letter))
-                        self.map_width = max(self.map_width, x + 1)
-                        self.map_height = max(self.map_height, y + 1)
-                    if letter == "@":
-                        if has_set_spawn:
-                            raise ValueError("Level has two spawn points")
-                        has_set_spawn = True
-                        self.player.xspawn = x
-                        self.player.yspawn = y
-                    x += 1
-                y += 1
-                x = 0
+        self.leveldata = LevelParser.parse("level1")
+        self.player.xspawn = self.leveldata.xspawn
+        self.player.yspawn = self.leveldata.yspawn
 
         self.player.respawn()
 
@@ -93,12 +51,19 @@ class Game:
         ]
 
     def draw(self, dt):
-        self.tiles = [tile for tile in self.tiles if not tile.destroymark]
+        self.leveldata.tiles = [
+            tile for tile in self.leveldata.tiles if not tile.destroymark
+        ]
 
-        for tile in self.tiles:
+        for tile in self.leveldata.tiles:
             tile.tick(dt)
             if tile.tiletype["color"] != "invisible":
                 tile.draw(self)
+            if (
+                not ("collide" in tile.tiletype and not tile.tiletype["collide"])
+                and DEBUG_SHOWHITBOXES
+            ):
+                self.display.rect("red", tile.get_hitbox(), width=1)
 
         self.player.draw(self)
 
@@ -127,12 +92,15 @@ class Game:
 
         self.camera_x = max(
             0,
-            min(self.camera_x, (self.map_width * TILE_SIZE - SCREEN_WIDTH) / TILE_SIZE),
+            min(
+                self.camera_x,
+                (self.leveldata.map_width * TILE_SIZE - SCREEN_WIDTH) / TILE_SIZE,
+            ),
         )
 
         self.camera_y = max(
             0,
-            min(self.camera_y, self.map_height),
+            min(self.camera_y, self.leveldata.map_height),
         )
 
     def handle_physics(self, dt):
@@ -174,7 +142,7 @@ class Game:
         damaging_tiles = []
 
         # Check all of the tiles for a collision
-        for tile in self.tiles:
+        for tile in self.leveldata.tiles:
             tile_hitbox = tile.get_hitbox()
             tile_pos = self.get_coordinate_on_screen(tile_hitbox[0], tile_hitbox[1])
             if (
@@ -240,7 +208,7 @@ class Game:
         new_playerpos = self.get_coordinate_from_screen(player_pos)
 
         # restrict player x to inside map bounds
-        self.player.x = max(0, min(new_playerpos[0], self.map_width - 1))
+        self.player.x = max(0, min(new_playerpos[0], self.leveldata.map_width - 1))
         self.player.y = new_playerpos[1]
 
         self.prev_playerpos = new_playerpos
