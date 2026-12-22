@@ -24,7 +24,8 @@
   },
   "wintile": {
     "lettercode": "*",
-    "tileclass": "WinTile"
+    "tileclass": "WinTile",
+    "collide": false
   },
   "danger": {
     "lettercode": "X",
