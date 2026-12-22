@@ -16,23 +16,23 @@ from Settings import (
 
 class Game:
     def __init__(self, screen: pygame.surface.Surface):
-        global game_screen
-
-        self.player = Player()
         self.screen = screen
         self.display = GameDisplay(self)
 
+        self.set_level_to("level1")
+
+    def set_level_to(self, levelname: str):
         # bottom left of camera
+        self.player = Player()
         self.camera_x = 0
         self.camera_y = 0
 
-        game_screen = self.screen
-
         self.prev_playerpos = None
+        self.winmarker = False
 
         self.dt = 0.001
 
-        self.leveldata = LevelParser.parse("level1")
+        self.leveldata = LevelParser.parse(levelname)
         self.player.xspawn = self.leveldata.xspawn
         self.player.yspawn = self.leveldata.yspawn
 
@@ -49,6 +49,15 @@ class Game:
             (screen_coord[0] / TILE_SIZE) + self.camera_x,
             -(screen_coord[1] - SCREEN_HEIGHT) / TILE_SIZE + self.camera_y,
         ]
+
+    def prebehavior(self):
+        if self.winmarker:
+            if self.leveldata.nextlevel is None:
+                print("warn: trying to go to next level but next level is not set")
+                self.winmarker = False
+            else:
+                print(f"Loading {self.leveldata.nextlevel}")
+                self.set_level_to(self.leveldata.nextlevel)
 
     def draw(self, dt):
         self.leveldata.tiles = [
@@ -108,6 +117,9 @@ class Game:
         self.move_camera()
 
         self.prev_playerpos = (self.player.x, self.player.y)
+
+    def win_level(self):
+        self.winmarker = True
 
     # returns true if the player died and respawned
     def damage_player(self, damage_amount: str | int) -> bool:

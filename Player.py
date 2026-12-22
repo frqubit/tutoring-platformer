@@ -29,6 +29,8 @@ class Player:
     def respawn(self):
         self.x = self.xspawn
         self.y = self.yspawn
+        self.xspeed = 0
+        self.yspeed = 0
         self.health = PLAYER_MAXHEALTH
         self.time_since_damage = 5
 

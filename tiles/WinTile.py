@@ -8,5 +8,8 @@ class WinTile(Tile):
     def get_hitbox(self):
         return (self.x + 0.15, self.y - 0.15, 0.7, 0.7)
 
+    def on_touch(self, game):
+        game.win_level()
+
     def draw(self, game):
         game.display.circle("yellow", (self.x + 0.5, self.y - 0.5), 0.35)
